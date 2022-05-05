@@ -65,8 +65,23 @@ char **fill_map(char *path)
 char **create_map_from_file(char *path)
 {
     char **map = NULL;
+    char *content = NULL;
+    int col = 0;
+    int row = 0;
 
-    //if ()
+    if (open(path, O_RDONLY) == -1)
+        exit(84);
+    content = open_read_file(path);
+    for (int i = 0; content[i] != '\0'; i++) {
+        if (content[i] != '.' && content[i] != 'X' && content[i] != '\n')
+            exit(84);
+        col++;
+        if (content[i] == '\n') {
+            row++;
+            if (col % row != 0)
+                exit(84);
+        }
+    }
     map = fill_map(path);
     return map;
 }
