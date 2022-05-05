@@ -59,8 +59,12 @@ static char **next_gen(game_t *grid_info)
     int j = 0;
 
     new_gen = malloc(sizeof(char *) * (grid_info->height + 1));
+    if (new_gen == NULL)
+        return NULL;
     for (i = 0; grid_info->gen[i] != NULL; i++) {
         new_gen[i] = malloc(sizeof(char) * (grid_info->width + 1));
+        if (new_gen[i] == NULL)
+            return NULL;
         for (j = 0; grid_info->gen[i][j] != '\0'; j++)
             new_gen[i][j] = '.';
         new_gen[i][j] = '\0';

@@ -23,8 +23,10 @@ char *text_in_a_string(char *filepath)
     size = st.st_size;
     var = open(filepath, O_RDONLY);
     string = malloc(sizeof(char) * (size + 1));
-    read(var, string, size);
-    close(var);
+    if ((string == NULL || var == -1) || read(var, string, size) == -1)
+        return (NULL);
+    if (close(var) == -1)
+        return (NULL);
     string[size] = '\0';
     return string;
 }

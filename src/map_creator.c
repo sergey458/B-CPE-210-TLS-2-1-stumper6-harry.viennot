@@ -10,7 +10,7 @@
 #include <stdio.h>
 #include <string.h>
 
-static void fill_map(char *path, game_t *grid_info, char *content)
+static int fill_map(char *path, game_t *grid_info, char *content)
 {
     grid_info->gen = NULL;
     int k = 0;
@@ -18,15 +18,19 @@ static void fill_map(char *path, game_t *grid_info, char *content)
     int i;
 
     grid_info->gen = malloc(sizeof(char *) * (grid_info->height + 1));
+    if (grid_info->gen == NULL)
+        return 84;
     for (i = 0; i < grid_info->height; i++) {
         grid_info->gen[i] = malloc(sizeof(char) * (grid_info->width + 1));
+        if (grid_info->gen[i] == NULL)
+            return 84;
         for (j = 0; j < grid_info->width; j++)
             grid_info->gen[i][j] = content[k++];
         k++;
         grid_info->gen[i][j] = '\0';
     }
     grid_info->gen[i] = NULL;
-    return;
+    return 0;
 }
 
 int create_map_from_file(char *path, game_t *grid_info)
@@ -48,6 +52,5 @@ int create_map_from_file(char *path, game_t *grid_info)
             grid_info->height++;
         }
     }
-    fill_map(path, grid_info, content);
-    return;
+    return fill_map(path, grid_info, content);
 }
