@@ -85,13 +85,3 @@ char **create_map_from_file(char *path)
     map = fill_map(path);
     return map;
 }
-
-int main(void)
-{
-    char path[] = "my_earth.txt";
-    char **map = create_map_from_file(path);
-
-    for (int i = 0; map[i] != NULL; i++)
-        printf("%s\n", map[i]);
-    return 0;
-}

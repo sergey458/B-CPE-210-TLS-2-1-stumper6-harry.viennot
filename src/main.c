@@ -6,14 +6,16 @@
 */
 
 #include "game.h"
+#include <stdlib.h>
+#include <stdio.h>
 
 int main(int ac, char **av)
 {
     game_t *grid_info = NULL;
 
-    grid_info = malloc(sizof(game_t));
+    grid_info = malloc(sizeof(game_t));
     grid_info->gen = create_map_from_file(av[1]);
-    game_of_life(grid_info, av[2]);
+    game_of_life(grid_info, atoi(av[2]));
     for (int i = 0; grid_info->gen[i] != NULL; i++) {
         printf("%s\n", grid_info->gen[i]);
     }

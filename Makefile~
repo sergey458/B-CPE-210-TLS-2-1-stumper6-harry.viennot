@@ -1,0 +1,30 @@
+##
+## EPITECH PROJECT, 2021
+## Solostumper 2
+## File description:
+## Makefile
+##
+
+NAME	=	cesar
+
+SRC	=	src/main.c\
+		src/file_to_string.c\
+		src/parsing.c\
+		src/is_int.c
+
+OBJ	=	$(SRC:.c=.o)
+
+CFLAGS	=	-I ./include/
+
+$(NAME):	$(OBJ)
+			gcc $(OBJ) -o $(NAME)
+
+all:	$(NAME)
+
+clean:
+	rm -rf $(OBJ)
+
+fclean: clean
+	rm -rf $(NAME)
+
+re: fclean all

@@ -61,7 +61,7 @@ static char **next_gen(game_t *grid_info)
         new_gen[grid_info->width] = '\0';
     }
     for (int i = 0; grid_info->gen[i] != NULL; i++) {
-        for (int j = 0; grid_info->gen[i][j] != NULL; j++) {
+        for (int j = 0; grid_info->gen[i][j] != '\0'; j++) {
             new_gen[i][j] = determine_cell(grid_info, i, j);
         }
     }
@@ -72,8 +72,8 @@ void game_of_life(game_t *grid_info, int gen)
 {
     int dimensions[2];
 
-    grid_info->height = my_arraylen(map);
-    grid_info->width = strlen([map[0]);
+    grid_info->height = my_arraylen(grid_info->gen);
+    grid_info->width = strlen(grid_info->gen[0]);
     for (int i = 0; i < gen; i++) {
         grid_info->gen = next_gen(grid_info);
     }
