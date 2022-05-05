@@ -12,7 +12,7 @@
 static int check_the_x(char **map, game_t *grid_info, int y, int x)
 {
     int count = 0;
-    
+
     if (x - 1 >= 0)
         if (map[y][x - 1] == 'X')
             count++;

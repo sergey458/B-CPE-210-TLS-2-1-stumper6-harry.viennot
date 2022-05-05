@@ -33,7 +33,7 @@ int create_map_from_file(char *path, game_t *grid_info)
 {
     char *content = NULL;
     int i = 0;
-    
+
     grid_info->width = 0;
     grid_info->height = 0;
     content = text_in_a_string(path);

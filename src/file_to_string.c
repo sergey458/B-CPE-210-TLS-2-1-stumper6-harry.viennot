@@ -15,7 +15,7 @@ char *text_in_a_string(char *filepath)
 {
     struct stat st;
     int str_size;
-    int size; 
+    int size;
     int var;
     char *string = NULL;
 
