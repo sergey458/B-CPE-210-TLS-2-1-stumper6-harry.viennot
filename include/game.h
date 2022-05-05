@@ -15,6 +15,6 @@ typedef struct game_s {
 } game_t;
 
 void game_of_life(game_t *grid_info, int gen);
-char **create_map_from_file(char *path);
+char **create_map_from_file(char *path, game_t *grid_info);
 
 #endif

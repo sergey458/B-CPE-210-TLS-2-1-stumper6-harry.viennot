@@ -4,6 +4,8 @@
 ** File description:
 ** MAP CREATOR
 */
+
+#include "game.h"
 #include <sys/types.h>
 #include <unistd.h>
 #include <sys/stat.h>
@@ -12,7 +14,7 @@
 #include <stdio.h>
 #include <string.h>
 
-char *open_read_file(char *path)
+static char *open_read_file(char *path)
 {
     FILE *fichier = NULL;
     int fd = 0;
@@ -29,59 +31,45 @@ char *open_read_file(char *path)
     return content;
 }
 
-int calculate_row(char *content)
+static char **fill_map(char *path, game_t *grid_info, char *content)
 {
-    int row = 0;
-
-    for (int i = 0; content[i] != '\0'; i++)
-        if (content[i] == '\n')
-            row++;
-    return row;
-}
-
-char **fill_map(char *path)
-{
-    char *content = NULL;
     char **map = NULL;
-    int col = 0;
-    int row = 0;
     int k = 0;
+    int j;
+    int i;
 
-    content = open_read_file(path);
-    row = calculate_row(content);
-    map = malloc(sizeof(char *) * (row + 1));
-    col = (strlen(content) - row) / row;
-    for (int i = 0; i < row; i++) {
-        map[i] = malloc(sizeof(char) * (col + 1));
-        for (int j = 0; j < col; j++)
+    map = malloc(sizeof(char *) * (grid_info->height + 1));
+    for (i = 0; i < grid_info->height; i++) {
+        map[i] = malloc(sizeof(char) * (grid_info->width));
+        for (j = 0; j < grid_info->width; j++)
             map[i][j] = content[k++];
         k++;
-        map[i][col + 1] = '\0';
+        map[i][j] = '\0';
     }
-    map[row + 1] = NULL;
+    map[i] = NULL;
     return map;
 }
 
-char **create_map_from_file(char *path)
+char **create_map_from_file(char *path, game_t *grid_info)
 {
     char **map = NULL;
     char *content = NULL;
-    int col = 0;
-    int row = 0;
-
+    int i = 0;
+    
+    grid_info->width = 0;
+    grid_info->height = 0;
     if (open(path, O_RDONLY) == -1)
-        exit(84);
+        return NULL;
     content = open_read_file(path);
-    for (int i = 0; content[i] != '\0'; i++) {
+    for (i; content[i] != '\n'; i++);
+    grid_info->width = i;
+    for (i = 0; content[i] != '\0'; i++) {
         if (content[i] != '.' && content[i] != 'X' && content[i] != '\n')
-            exit(84);
-        col++;
+            return NULL;
         if (content[i] == '\n') {
-            row++;
-            if (col % row != 0)
-                exit(84);
+            grid_info->height++;
         }
     }
-    map = fill_map(path);
+    map = fill_map(path, grid_info, content);
     return map;
 }
