@@ -5,12 +5,15 @@
 ** 
 */
 
+#include "game.h"
+
 int main(int ac, char **av)
 {
-    char **map = NULL;
+    game_t *grid_info = NULL;
 
-    map = create_map_from_file(av[1]);
-    map = game_of_life(map, av[2]);
+    grid_info = malloc(sizof(game_t));
+    grid_info->gen = create_map_from_file(av[1]);
+    game_of_life(grid_info, av[2]);
 
     return 0;
 }
