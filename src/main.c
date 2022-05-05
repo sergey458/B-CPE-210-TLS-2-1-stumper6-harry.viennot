@@ -1,18 +1,19 @@
 /*
 ** EPITECH PROJECT, 2022
-** 
+** stumper6
 ** File description:
-** 
+** main
 */
 
 #include "game.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 
 int main(int ac, char **av)
 {
     game_t *grid_info = NULL;
-
+    
     if (ac != 3)
         return 84;
     grid_info = malloc(sizeof(game_t));
