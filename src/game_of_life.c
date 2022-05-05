@@ -6,6 +6,8 @@
 */
 
 #include "game.h"
+#include <stdlib.h>
+#include <string.h>
 
 static int my_arraylen(char **array)
 {
@@ -45,13 +47,13 @@ static char determine_cell(game_t *grid_info, int i, int j)
         return 'X';
     if (grid_info->gen[i][j] == 'X' && (neighbours < 3 && neighbours > 3))
         return '.';
-    return grid_info->gen[i][j];     
+    return grid_info->gen[i][j];
 }
 
-static void next_gen(game_t *grid_info)
+static char **next_gen(game_t *grid_info)
 {
     char **new_gen = NULL;
-    
+
     new_gen = malloc(sizeof(char *) * (grid_info->height + 1));
     for (int i = 0; grid_info->gen[i] != NULL; i++) {
         new_gen[i] = malloc(sizeof(char) * (grid_info->width + 1));
@@ -64,7 +66,7 @@ static void next_gen(game_t *grid_info)
         }
     }
     return new_gen;
-    
+}
 
 void game_of_life(game_t *grid_info, int gen)
 {
@@ -73,7 +75,7 @@ void game_of_life(game_t *grid_info, int gen)
     grid_info->height = my_arraylen(map);
     grid_info->width = strlen([map[0]);
     for (int i = 0; i < gen; i++) {
-        map = next_gen(grid_info);
+        grid_info->gen = next_gen(grid_info);
     }
-    return map;
+    return;
 }

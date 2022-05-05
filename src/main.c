@@ -14,6 +14,8 @@ int main(int ac, char **av)
     grid_info = malloc(sizof(game_t));
     grid_info->gen = create_map_from_file(av[1]);
     game_of_life(grid_info, av[2]);
-
+    for (int i = 0; grid_info->gen[i] != NULL; i++) {
+        printf("%s\n", grid_info->gen[i]);
+    }
     return 0;
 }
