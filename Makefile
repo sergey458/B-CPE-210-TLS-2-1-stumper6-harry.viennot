@@ -10,6 +10,7 @@ NAME	=	gameoflife
 SRC	=	src/main.c\
 		src/map_creator.c\
 		src/game_of_life.c\
+		src/file_to_string.c
 
 OBJ	=	$(SRC:.c=.o)
 
