@@ -7,7 +7,9 @@
 
 #ifndef GAME_OF_LIFE_H_
     #define GAME_OF_LIFE_H_
-    
+
+    #include <stlib.h>
+
 typedef struct game_s {
     char **gen;
     int height;
